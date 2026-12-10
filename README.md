@@ -39,7 +39,7 @@ The stack is two services: Flarum (nginx and PHP-FPM 8.5, from the maintained `c
 
 **Custom domain.** After adding one on Railway, set `FLARUM_BASE_URL` to `https://your.domain` and redeploy; Flarum builds every link from it.
 
-**Memory.** Idle, Flarum uses about 100 MB and MariaDB about 100 MB, so both fit the Free plan's 512 MB per service. Installing extensions runs Composer, which needs more; raise the Flarum service's memory for that if it fails.
+**Memory.** Idle, Flarum uses about 100 MB and MariaDB about 170 MB; under steady load (20 concurrent readers) Flarum stayed near 260 MB and MariaDB near 210 MB, so both fit the Free plan's 512 MB per service. The PHP worker pool is sized to the service's memory limit. Installing extensions runs Composer, which needs more; raise the Flarum service's memory for that if it fails.
 
 **Upgrades.** Each release of this template pins a Flarum version; a redeploy on a newer one runs the migrations by itself.
 
