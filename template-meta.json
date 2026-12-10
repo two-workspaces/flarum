@@ -1,0 +1,8 @@
+{
+  "name": "Flarum",
+  "short_name": "Flarum Server",
+  "description": "Community forum software: discussions, tags, mentions, on MariaDB",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/flarum/main/icon.png",
+  "card_desc": "Flarum 2 community forum on a private MariaDB, with the admin account created before the forum goes public and sign-up closed until you open it."
+}
