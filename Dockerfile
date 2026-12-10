@@ -32,6 +32,9 @@ RUN set -eux; \
   grep -q 'touch "${contents}/cron"' /etc/s6-overlay/scripts/runtime-bundles; \
   chmod 755 /usr/local/bin/railway-entrypoint.sh
 
-ENV PORT=8000
+# nginx "auto" starts one worker per host CPU (dozens on Railway) and hits the
+# process limit: fork() failed, log flood. Two are plenty behind Railway's edge.
+ENV PORT=8000 \
+  NGINX_WORKER_PROCESSES=2
 EXPOSE 8000
 ENTRYPOINT ["/usr/local/bin/railway-entrypoint.sh"]

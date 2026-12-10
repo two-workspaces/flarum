@@ -74,6 +74,16 @@ if [ "$tables" -eq 0 ]; then
   [[ "$e" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] || notice "FLARUM_ADMIN_EMAIL must be an email address (got \"$e\")."
   echo "Flarum: empty database, installing with admin \"$u\"." >&2
 fi
+# Size the PHP-FPM pool to the memory cap (upstream allows 15 workers, each can reach
+# ~40 MB, which a 512 MB service can't hold under load).
+mc=15
+if [ -r /sys/fs/cgroup/memory.max ] && [ "$(cat /sys/fs/cgroup/memory.max)" != max ]; then
+  mc=$(( ($(cat /sys/fs/cgroup/memory.max) / 1048576 - 120) / 40 ))
+  [ "$mc" -lt 3 ] && mc=3; [ "$mc" -gt 15 ] && mc=15
+fi
+sed -i "s/^pm.max_children = .*/pm.max_children = ${FPM_MAX_CHILDREN:-$mc}/" /tpls/etc/php85/php-fpm.d/www.conf
+echo "Flarum: PHP-FPM max_children ${FPM_MAX_CHILDREN:-$mc}." >&2
+
 q() { printf '%s' "${1//\'/\'\'}"; }
 export RW_ADMIN_USERNAME_Q="$(q "${FLARUM_ADMIN_USERNAME:-admin}")"
 export RW_ADMIN_PASSWORD_Q="$(q "${FLARUM_ADMIN_PASSWORD:-}")"
