@@ -5,5 +5,6 @@
   "category": "Other",
   "image": "https://raw.githubusercontent.com/two-workspaces/flarum/main/icon.png",
   "card_desc": "Flarum 2 community forum on a private MariaDB, with the admin account created before the forum goes public and sign-up closed until you open it.",
-  "id": "d66a2c3d-a620-4c57-ae25-aa6129541102"
+  "id": "d66a2c3d-a620-4c57-ae25-aa6129541102",
+  "published": true
 }
